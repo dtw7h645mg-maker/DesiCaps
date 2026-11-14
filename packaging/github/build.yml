@@ -125,7 +125,7 @@ jobs:
   # ------------------------------------------------------------------ macOS (Apple Silicon)
   mac:
     needs: model
-    runs-on: macos-14
+    runs-on: macos-15          # macos-14 runners are no longer offered ("macos-14-arm64 ... not supported")
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
