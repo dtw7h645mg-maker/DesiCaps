@@ -187,6 +187,9 @@ jobs:
 
   # ------------------------------------------------------------------ website + DesiCaps for Web (klyn.in/app)
   web:
+    # the web app splits both speech models from release "models-v1"; on a first build that release is
+    # created by android.yml (swift_model uploads the fast model, models_release the best one), so wait for it
+    needs: android
     uses: ./.github/workflows/web.yml
     secrets: inherit
 
