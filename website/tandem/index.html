@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tandem for Claude: several Claude accounts side by side</title>
+  <meta name="description" content="Tandem for Claude is a free, open-source Windows app that runs several Claude Desktop accounts side by side, each in its own window with its own login. One 77 KB file, never goes online.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0e">
+  <link rel="canonical" href="https://klyn.in/tandem/">
+  <link rel="icon" href="/hub-assets/img/tandem-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Klyn">
+  <meta property="og:title" content="Tandem for Claude: several Claude accounts side by side">
+  <meta property="og:description" content="Free Windows app. Keep your work and personal Claude Desktop accounts open at the same time, each in its own window.">
+  <meta property="og:url" content="https://klyn.in/tandem/">
+  <meta property="og:image" content="https://klyn.in/hub-assets/img/og-klyn.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/hub-assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/hub-assets/hub.css">
+  <style>
+    .td-hero { padding-bottom: 40px; }
+    .td-hero .p-head { position: relative; margin-bottom: 22px; }
+    .td-hero .p-head img { border-radius: 14px; }
+    .td-hero .ctas { position: relative; margin-top: 30px; }
+    .dl-meta { position: relative; margin: 12px 0 0; color: var(--dim); font-size: .95rem; }
+    .td-shot { margin: 0; }
+    .td-shot img { width: 100%; max-width: 880px; border-radius: 14px; border: 1px solid var(--line-2); box-shadow: 0 30px 70px -30px #000; }
+    .td-sec { margin-top: 72px; }
+    .td-sec h2 { font-weight: 700; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); letter-spacing: -.025em; line-height: 1.15; }
+    .td-sec p, .td-sec li { color: var(--text-2); max-width: 66ch; }
+    .td-sec p { margin: 14px 0 0; }
+    .td-sec strong { color: var(--text); font-weight: 500; }
+    .steps { margin: 22px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: step; }
+    .steps li { position: relative; padding: 22px 22px 22px 66px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); counter-increment: step; }
+    .steps li::before { content: counter(step); position: absolute; left: 20px; top: 20px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font: 700 16px/1 var(--display); }
+    .td-sec .facts li { color: var(--text-2); }
+    .note { margin-top: 18px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+    .note p:first-child { margin-top: 0; }
+    code { font-size: .92em; padding: 1px 6px; border-radius: 6px; background: var(--surface-2); color: var(--text); overflow-wrap: anywhere; }
+    .unofficial { margin-top: 56px; color: var(--dim); font-size: .92rem; }
+    @media (max-width: 900px) { .steps { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .td-sec { margin-top: 56px; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="word" href="/" aria-label="Klyn home">klyn<span aria-hidden="true">.</span></a>
+      <nav aria-label="Main">
+        <a href="/desicaps/">DesiCaps</a>
+        <a href="/tandem/" aria-current="page">Tandem</a>
+        <a href="/app/" class="hide-sm">Web app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero td-hero">
+      <div class="wrap">
+        <div class="p-head">
+          <img src="/hub-assets/img/tandem-icon.png" alt="" width="56" height="56">
+          <p class="tag">Tandem for Claude · free · open source · Windows</p>
+        </div>
+        <h1>Several Claude accounts, side by side.</h1>
+        <p class="lede">Claude Desktop lets you sign in to one account at a time. Tandem opens it again with a separate login, so your work and personal accounts can both stay open, each in its own window.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="/tandem/Tandem.exe" download>Download Tandem for Windows</a>
+          <a class="btn btn-ghost" href="https://github.com/dtw7h645mg-maker/tandem-for-claude" rel="noopener">Source on GitHub</a>
+        </div>
+        <p class="dl-meta">Version 1.0.0 · 77 KB · Windows 10 and 11 · needs Claude Desktop installed</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <figure class="td-shot"><img src="/hub-assets/img/tandem-window.png" alt="The Tandem window: two Claude profiles, Claude and personal, both running, with Bring to front, Stop, Add a profile and Side by side buttons" width="1104" height="534" loading="eager"></figure>
+
+      <section class="td-sec" aria-labelledby="how-use">
+        <h2 id="how-use">How to use it</h2>
+        <p>Put <code>Tandem.exe</code> in a folder where it can stay, for example <code>Documents\Tandem</code>, and double-click it. There is no installer.</p>
+        <ol class="steps">
+          <li><strong>Open Tandem.</strong> Your normal Claude is already in the list.</li>
+          <li><strong>Click Add a profile</strong> and give it a name, such as <code>personal</code>.</li>
+          <li><strong>Click Launch.</strong> A new Claude window opens. Sign in there with your other account.</li>
+        </ol>
+        <p>From then on both windows open and close on their own. Each profile keeps its own login, chats, settings and Claude Code history.</p>
+      </section>
+
+      <section class="td-sec" aria-labelledby="what">
+        <h2 id="what">What it can do</h2>
+        <ul class="facts">
+          <li>Launch, bring to front, stop and relaunch each account.</li>
+          <li>See what is running, including how many Claude Code sessions each window has.</li>
+          <li>A colour border per account, so you can tell the windows apart (Windows 11).</li>
+          <li>Side by side: put the open Claude windows next to each other in one click.</li>
+          <li>A desktop shortcut per account, and an optional start with Windows.</li>
+          <li>A Claude Code terminal per account that uses that profile's settings.</li>
+          <li>An optional tray icon with quick access to every profile.</li>
+          <li>Rename, add and remove profiles. Removing one from the list never deletes its data.</li>
+        </ul>
+      </section>
+
+      <section class="td-sec" aria-labelledby="how-works">
+        <h2 id="how-works">How it works</h2>
+        <p>There is no trick. For each extra profile, Tandem starts the Claude Desktop you already have installed, with its own data folder. That window keeps its own login and settings, and Claude Code inside it keeps its own memory and history.</p>
+        <p>Tandem changes nothing in Claude. Your normal Claude starts exactly as before. Tandem's own settings and the extra profiles live in <code>%USERPROFILE%\.tandem</code>.</p>
+      </section>
+
+      <section class="td-sec" aria-labelledby="know">
+        <h2 id="know">Good to know</h2>
+        <div class="note">
+          <p><strong>Windows may warn you.</strong> The file is not code-signed, so the first time Windows may show "Windows protected your PC". Click <strong>More info</strong>, then <strong>Run anyway</strong>. If you would rather not trust a download, you can build it yourself from the source code.</p>
+          <p><strong>It never goes online.</strong> No telemetry, no update check, no account, no licence check.</p>
+          <p><strong>Use only accounts you are allowed to use.</strong> Each account stays subject to Anthropic's terms. Tandem is for people with more than one real account, such as work and personal.</p>
+          <p><strong>Profiles share nothing.</strong> Memory, skills and connectors set up in one profile are not in the other.</p>
+        </div>
+      </section>
+
+      <section class="td-sec" aria-labelledby="src">
+        <h2 id="src">Source code and releases</h2>
+        <p>Tandem is free and open source (MIT licence). The code, every release and the build instructions are on GitHub.</p>
+        <div class="ctas">
+          <a class="btn btn-ghost" href="https://github.com/dtw7h645mg-maker/tandem-for-claude" rel="noopener">Source code</a>
+          <a class="btn btn-ghost" href="https://github.com/dtw7h645mg-maker/tandem-for-claude/releases" rel="noopener">All releases</a>
+        </div>
+      </section>
+
+      <p class="unofficial">Unofficial tool. Not made by, affiliated with or endorsed by Anthropic. "Claude" is a trademark of Anthropic.</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span>© <span data-year>2026</span> Klyn</span>
+      <nav aria-label="Footer">
+        <a href="/desicaps/">DesiCaps</a>
+        <a href="/tandem/">Tandem</a>
+        <span class="mail">demoxxiiii@gmail.com</span>
+      </nav>
+    </div>
+  </footer>
+  <script>document.querySelectorAll("[data-year]").forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
+</body>
+</html>

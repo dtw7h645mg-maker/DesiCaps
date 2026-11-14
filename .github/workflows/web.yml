@@ -1,0 +1,71 @@
+name: Web app
+
+# DesiCaps for Web (klyn.in/app): whisper.cpp -> WebAssembly, phone UI + browser bridge, models split into
+# 24 MB parts, then the whole website is deployed to Cloudflare Pages (when a CLOUDFLARE_API_TOKEN secret exists)
+# and kept as an artifact / release file (DesiCaps-Website.zip) for a manual upload otherwise.
+on:
+  # Builds run only for a release (build.yml calls this file) or when started by hand.
+  # They do not run on every push, to keep the load on GitHub's runners small.
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: write
+
+env:
+  WCPP_REF: v1.8.5
+  CF_ACCOUNT: ecf6f9c0b9780b8e504dd4d51728882c
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: wasmcache
+        uses: actions/cache@v4
+        with:
+          path: out/wasm
+          key: wasm-${{ env.WCPP_REF }}-${{ hashFiles('web/wasm/**') }}
+      - uses: mymindstorm/setup-emsdk@v14
+        if: steps.wasmcache.outputs.cache-hit != 'true'
+        with:
+          version: 3.1.74
+      - name: Build whisper.cpp for the browser (WebAssembly, SIMD + threads)
+        if: steps.wasmcache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch "$WCPP_REF" https://github.com/ggml-org/whisper.cpp wcpp
+          bash web/wasm/build.sh "$PWD/wcpp" "$PWD/out/wasm"
+      - name: Speech models (from release models-v1)
+        run: |
+          mkdir -p models
+          gh release download models-v1 -p ggml-hinglish-swift-q8_0.bin -D models || echo "::warning::fast model not published yet"
+          gh release download models-v1 -p ggml-hinglish-apex-q5_0.bin -D models || echo "::warning::best model missing"
+          ls -la models
+      - name: Assemble website + web app
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then v="${{ github.ref_name }}"; else v="$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || echo v1.0.0)-web"; fi
+          python3 scripts/sync_android_web.py
+          APP_VERSION="$v" python3 scripts/build_web_app.py --wasm out/wasm --models models --version "$v"
+          du -sh website website/app website/app/models 2>/dev/null || true
+          find website -size +25M -print | sed 's/^/::error::file over 25 MB: /' | grep . && exit 1 || true
+          (cd website && zip -qr ../DesiCaps-Website.zip .)
+          ls -la DesiCaps-Website.zip
+      - name: Deploy to Cloudflare Pages (klyn.in)
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ env.CF_ACCOUNT }}
+        run: npx --yes wrangler@3 pages deploy website --project-name=desicaps --branch=main --commit-dirty=true
+      - name: How to publish without a Cloudflare token
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::notice::No CLOUDFLARE_API_TOKEN secret - download the 'website' artifact (DesiCaps-Website.zip) and upload it in Cloudflare Pages > desicaps > Create deployment."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website
+          path: DesiCaps-Website.zip
+          retention-days: 14

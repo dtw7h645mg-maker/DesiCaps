@@ -1,0 +1,11 @@
+/* DesiCaps for Web: the phone layout, centred as an app column on big screens */
+@media (min-width: 700px) {
+  html.web body { background: radial-gradient(1200px 600px at 50% -10%, #2a1608 0%, #0e0e12 60%) fixed; }
+  html.web .screen { left: 50%; right: auto; width: 560px; transform: translateX(-50%);
+    border-left: 1px solid rgba(255,255,255,.06); border-right: 1px solid rgba(255,255,255,.06); background: var(--bg); }
+  html.web .sheet, html.web .scrim { left: 50%; right: auto; width: 560px; transform: translateX(-50%); }
+  html.web body { user-select: auto; }
+}
+html.web .web-back { position: fixed; top: 12px; left: 14px; z-index: 30; font-size: 13px; color: var(--muted); text-decoration: none; }
+@media (max-width: 899px) { html.web .web-back { display: none; } }
+/* deployed to klyn.in/app via Cloudflare Pages */
