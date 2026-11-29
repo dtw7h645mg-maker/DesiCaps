@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tandem for Claude: several Claude accounts side by side</title>
-  <meta name="description" content="Tandem for Claude is a free, open-source Windows app that runs several Claude Desktop accounts side by side, each in its own window with its own login. One 77 KB file, never goes online.">
+  <meta name="description" content="Tandem for Claude is a free, open-source Windows app that runs several Claude Desktop accounts side by side, each in its own window with its own login. One 84 KB file, installs without admin rights, never goes online.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b0b0e">
   <link rel="canonical" href="https://klyn.in/tandem/">
@@ -69,7 +69,7 @@
           <a class="btn btn-primary" href="/tandem/Tandem.exe" download>Download Tandem for Windows</a>
           <a class="btn btn-ghost" href="https://github.com/dtw7h645mg-maker/tandem-for-claude" rel="noopener">Source on GitHub</a>
         </div>
-        <p class="dl-meta">Version 1.0.0 · 77 KB · Windows 10 and 11 · needs Claude Desktop installed</p>
+        <p class="dl-meta">Version 1.1.0 · 84 KB · Windows 10 and 11 · needs Claude Desktop installed</p>
       </div>
     </section>
 
@@ -78,7 +78,7 @@
 
       <section class="td-sec" aria-labelledby="how-use">
         <h2 id="how-use">How to use it</h2>
-        <p>Put <code>Tandem.exe</code> in a folder where it can stay, for example <code>Documents\Tandem</code>, and double-click it. There is no installer.</p>
+        <p>Download <code>Tandem.exe</code> and double-click it. In the ⚙ menu, click <strong>Install Tandem as an app</strong>. Tandem then sits in the Start menu and in Settings &gt; Apps like any other app, and the downloaded file can be deleted. No admin rights needed. You can also skip installing and run it from any folder.</p>
         <ol class="steps">
           <li><strong>Open Tandem.</strong> Your normal Claude is already in the list.</li>
           <li><strong>Click Add a profile</strong> and give it a name, such as <code>personal</code>.</li>
@@ -98,13 +98,14 @@
           <li>A Claude Code terminal per account that uses that profile's settings.</li>
           <li>An optional tray icon with quick access to every profile.</li>
           <li>Rename, add and remove profiles. Removing one from the list never deletes its data.</li>
+          <li>Installs as a normal app: Start menu, Windows search and Settings &gt; Apps. Uninstalling never closes Claude and keeps your logins.</li>
         </ul>
       </section>
 
       <section class="td-sec" aria-labelledby="how-works">
         <h2 id="how-works">How it works</h2>
         <p>There is no trick. For each extra profile, Tandem starts the Claude Desktop you already have installed, with its own data folder. That window keeps its own login and settings, and Claude Code inside it keeps its own memory and history.</p>
-        <p>Tandem changes nothing in Claude. Your normal Claude starts exactly as before. Tandem's own settings and the extra profiles live in <code>%USERPROFILE%\.tandem</code>.</p>
+        <p>Tandem changes nothing in Claude. Your normal Claude starts exactly as before. Tandem's own settings and the extra profiles live in <code>%USERPROFILE%\.tandem</code>. Once installed, the app itself is in <code>%LOCALAPPDATA%\Programs\Tandem for Claude</code>.</p>
       </section>
 
       <section class="td-sec" aria-labelledby="know">
